@@ -41,6 +41,7 @@ app.post('/add', (req, res) => {
     })
 })
 
+/*
 app.get('/deletar/:id', (req, res) => {
     Post.destroy({where: {'id': req.params.id}}).then((linhasDeletadas) => {
         if (linhasDeletadas == 0){
@@ -52,6 +53,20 @@ app.get('/deletar/:id', (req, res) => {
     }).catch((erro) => {
         res.send("Erro ao deletar postagem!")
     })
+})
+*/
+
+app.delete('/post/:id', (req, res) => {
+    Post.destroy({where: {'id': req.params.id}}).then((linhasDeletadas) => {
+        if (linhasDeletadas == 0){
+            res.send("A postagem não existe!")
+        } else {
+            res.send("Postagem deletada com sucesso!")
+        }
+    }).catch((erro) => {
+        res.send("Erro ao apagar: " + erro)
+    })
+
 })
 
 app.listen(8081, () => {
